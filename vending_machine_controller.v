@@ -1,4 +1,4 @@
-// Code your design here
+// Ver 1 - Module includes vending machine controller specifically. Written on EDAPlayground, and simulation results can be seen in conjunction with test bench.
 `timescale 1ns / 1ps
 module vending_machine_controller (
   input clk,
@@ -38,26 +38,25 @@ module vending_machine_controller (
   parameter c_10 = 4'b1011;
   parameter c_15 = 4'b1100;
   parameter c_20 = 4'b1101;
-  parameter 
   
   //next state logic
   always @(*) begin
     next_state = state;
     case(state)
       curr_0: begin
-        if (coin == nickel) next_state == curr_5;
+        if (coin == nickel) next_state = curr_5;
         else if(coin == dime) next_state = curr_10;
-        else if coin == quarter) next_state == curr_25;
+        else if (coin == quarter) next_state = curr_25;
       end
       curr_5: begin
-        if (coin == nickel) next_state == curr_10;
+        if (coin == nickel) next_state = curr_10;
         else if(coin == dime) next_state = curr_15;
-        else if coin == quarter) next_state == curr_30;
+        else if (coin == quarter) next_state = curr_30;
       end
       curr_10: begin
-        if (coin == nickel) next_state == curr_15;
+        if (coin == nickel) next_state = curr_15;
         else if(coin == dime) next_state = curr_20;
-        else if coin == quarter) next_state == curr_35;
+        else if (coin == quarter) next_state = curr_35;
       end 
       curr_15: begin
         if (coin == nickel) next_state = curr_20;
@@ -70,27 +69,27 @@ module vending_machine_controller (
         else if (coin == dime) next_state = curr_30;
         else if (coin == quarter) next_state = curr_35;
         else if (product == prod1) next_state = c_5;
-        else if (product = prod2) next_state = c_0;
+        else if (product == prod2) next_state = c_0;
       end
       curr_25: begin
         if (coin == nickel) next_state = curr_30;
         else if (coin == dime || coin == quarter) next_state = curr_35;
-        else if (product = prod1) next_state = c_10;
-        else if (product = prod2) next_state = c_5;
-        else if (product = prod3) next_state = c_0;
+        else if (product == prod1) next_state = c_10;
+        else if (product == prod2) next_state = c_5;
+        else if (product == prod3) next_state = c_0;
       end
       curr_30: begin
         if (coin == nickel || coin == dime || coin == quarter) next_state = curr_35;
-        else if (product = prod1) next_state = c_15;
-        else if (product = prod2) next_state = c_10;
-        else if (product = prod3) next_state = c_5;
-        else if (product = prod4) next_state = c_0;
+        else if (product == prod1) next_state = c_15;
+        else if (product == prod2) next_state = c_10;
+        else if (product == prod3) next_state = c_5;
+        else if (product == prod4) next_state = c_0;
       end
       curr_35: begin
-        if (product = prod1) next_state = c_20;
-        else if (product = prod2) next_state = c_15;
-        else if (product = prod3) next_state = c_10;
-        else if (product = prod4) next_state = c_5;
+        if (product == prod1) next_state = c_20;
+        else if (product == prod2) next_state = c_15;
+        else if (product == prod3) next_state = c_10;
+        else if (product == prod4) next_state = c_5;
       end
       	default: next_state = curr_0;
     endcase
@@ -126,7 +125,7 @@ module vending_machine_controller (
         dig3 = 2;
         dig2 = 5;
       end
-      prod2: begin
+      prod4: begin
         dig3 = 3;
         dig2 = 0;
       end
