@@ -104,7 +104,6 @@ module vending_machine_controller (
   end
  
   //led outputs
-  //finish this
   always @(*) begin
     //defaults
     dig0 = 0;
@@ -131,8 +130,8 @@ module vending_machine_controller (
       end
   endcase
 
-    //displays current amount entered, and lights up an LED on the Basys3 for 
-    	// displays current amount entered, and lights up an LED on the Basys3 for selected product
+    
+    // displays current amount entered, and lights up an LED on the Basys3 for selected product
   	case(state)
       curr_0: begin
           dig1 = 0;
